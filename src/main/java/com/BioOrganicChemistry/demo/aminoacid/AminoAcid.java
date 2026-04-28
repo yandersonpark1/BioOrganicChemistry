@@ -1,37 +1,66 @@
 package com.BioOrganicChemistry.demo.aminoacid;
 
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+@Entity
+@Table
 public class AminoAcid {
+    @Id
+    @SequenceGenerator(
+            name = "aminoacid_sequence",
+            sequenceName = "aminoacid_sequence",
+            allocationSize = 1
+    )
+
+    @GeneratedValue (
+            strategy = GenerationType.SEQUENCE,
+            generator = "aminoacid_sequence"
+    )
+
     private Long id;
 
     private String name;
 
-    private char OneLetterCode;
+    private char oneLetterCode;
 
-    private String ThreeLetterCode;
+    private String threeLetterCode;
 
     private String property;
+
+    private String imagePath;
+
+    public AminoAcid() {
+
+    }
 
     public AminoAcid(
                      Long id,
                      String name,
                      char oneLetterCode,
                      String threeLetterCode,
-                     String property) {
+                     String property,
+                     String imagePath) {
         this.property = property;
         this.id = id;
         this.name = name;
-        OneLetterCode = oneLetterCode;
-        this.ThreeLetterCode = threeLetterCode;
+        this.oneLetterCode = oneLetterCode;
+        this.threeLetterCode = threeLetterCode;
+        this.imagePath = imagePath;
     }
 
     public AminoAcid(String name,
                      char oneLetterCode,
                      String threeLetterCode,
-                     String property) {
+                     String property,
+                     String imagePath) {
         this.name = name;
-        OneLetterCode = oneLetterCode;
-        this.ThreeLetterCode = threeLetterCode;
+        this.oneLetterCode = oneLetterCode;
+        this.threeLetterCode = threeLetterCode;
         this.property = property;
+        this.imagePath = imagePath;
     }
 
     public Long getId() {
@@ -51,19 +80,19 @@ public class AminoAcid {
     }
 
     public char getOneLetterCode() {
-        return OneLetterCode;
+        return oneLetterCode;
     }
 
     public void setOneLetterCode(char oneLetterCode) {
-        OneLetterCode = oneLetterCode;
+        this.oneLetterCode = oneLetterCode;
     }
 
     public String getThreeLetterCode() {
-        return this.ThreeLetterCode;
+        return this.threeLetterCode;
     }
 
     public void setThreeLetterCode(String threeLetterCode) {
-        this.ThreeLetterCode = threeLetterCode;
+        this.threeLetterCode = threeLetterCode;
     }
 
     public String getProperty() {
@@ -74,14 +103,23 @@ public class AminoAcid {
         this.property = property;
     }
 
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
     @Override
     public String toString() {
         return "AminoAcid{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", OneLetterCode=" + OneLetterCode +
-                ", ThreeLetterCode=" + ThreeLetterCode + '\'' +
+                ", OneLetterCode=" + oneLetterCode +
+                ", ThreeLetterCode=" + threeLetterCode + '\'' +
                 ", property='" + property + '\'' +
+                ", imagePath='" + imagePath + '\'' +
                 '}';
     }
 }
