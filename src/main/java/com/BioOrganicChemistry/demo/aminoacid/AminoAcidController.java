@@ -1,30 +1,72 @@
 package com.BioOrganicChemistry.demo.aminoacid;
 
+import com.BioOrganicChemistry.demo.dto.DrawAnswerRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.reflect.Type;
 import java.util.List;
+import java.util.Map;
+
 
 @RestController
-@RequestMapping(path = "api/v1/aminoacid")
+@RequestMapping(path = "api/amino-acids")
 public class AminoAcidController {
 
-    final AminoAcidService aminoAcidService;
+    private final AminoAcidService aminoAcidService;
 
     @Autowired
     public AminoAcidController(AminoAcidService aminoAcidService) {
-
         this.aminoAcidService = aminoAcidService;
     }
 
-    @GetMapping
-    public List<AminoAcid> getAminoAcids() {
+    @GetMapping("/random/draw")
+    public Map<String, Object> getAminoAcids() {
+            AminoAcid aminoAcid = aminoAcidService.getRandomAminoAcid();
 
-        return aminoAcidService.getAminoAcids();
+            return Map.of(
+                    "id", aminoAcid.getId(),
+                    "name", aminoAcid.getName()
+            );
     }
 
     @PostMapping
-    public void registerNewAminoAcid(@RequestBody AminoAcid aminoacid) {
-        aminoAcidService.addNewAminoAcid(aminoacid);
+    // input should be an amino acid and gets id to get data from database
+    public Map<String, Object> showCorrectAnswer(@RequestBody DrawAnswerRequest answers) {
+
+        // these values are the same from the get method and helps identify amino acid from database
+        // should be correct always
+        Long id = answers.getId();
+        String name = answers.getName();
+
+        // User inputs and would need to be checked
+        char answerOneLetterCode = answers.getOneLetterCode();
+        String answerThreeLetterCode = answers.getThreeLetterCode().toLowerCase();
+        String answerProperty =  answers.getProperty().toLowerCase();
+
+
+        //Amino Acid from database
+        AminoAcid aminoAcidAnswer = aminoAcidService.getAminoAcid(id);
+
+        // correct Amino Acid Attributes
+        char correctOneLetterCode = aminoAcidAnswer.getOneLetterCode();
+        String correctThreeLetterCode = aminoAcidAnswer.getThreeLetterCode().toLowerCase();
+        String correctProperty =  aminoAcidAnswer.getProperty().toLowerCase();
+        String correctImagePath =  aminoAcidAnswer.getImagePath().toLowerCase();
+
+        //logic to check if answers are correct; return true if correct or else false
+        Boolean isCorrectOneLetterCode = ( correctOneLetterCode == answerOneLetterCode );
+        Boolean isCorrectThreeLetterCode = ( correctThreeLetterCode.equals(answerThreeLetterCode) );
+        Boolean isCorrectProperty = ( correctProperty.equals(answerProperty) );
+
+        return Map.of(
+                "id", id,
+                "name", name,
+                "oneLetterCode", isCorrectOneLetterCode,
+                "threeLetterCode", isCorrectThreeLetterCode,
+                "isCorrectProperty", isCorrectProperty,
+                "imagePath", correctImagePath
+        );
     }
+
 }
