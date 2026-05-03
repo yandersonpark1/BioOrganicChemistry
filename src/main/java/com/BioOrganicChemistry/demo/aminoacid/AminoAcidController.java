@@ -30,7 +30,7 @@ public class AminoAcidController {
             );
     }
 
-    @PostMapping
+    @PostMapping("/draw/submit")
     // input should be an amino acid and gets id to get data from database
     public Map<String, Object> showCorrectAnswer(@RequestBody DrawAnswerRequest answers) {
 
@@ -40,7 +40,7 @@ public class AminoAcidController {
         String name = answers.getName();
 
         // User inputs and would need to be checked
-        char answerOneLetterCode = answers.getOneLetterCode();
+        String answerOneLetterCode = answers.getOneLetterCode().toLowerCase();
         String answerThreeLetterCode = answers.getThreeLetterCode().toLowerCase();
         String answerProperty =  answers.getProperty().toLowerCase();
 
@@ -49,21 +49,21 @@ public class AminoAcidController {
         AminoAcid aminoAcidAnswer = aminoAcidService.getAminoAcid(id);
 
         // correct Amino Acid Attributes
-        char correctOneLetterCode = aminoAcidAnswer.getOneLetterCode();
+        String correctOneLetterCode = aminoAcidAnswer.getOneLetterCode().toLowerCase();
         String correctThreeLetterCode = aminoAcidAnswer.getThreeLetterCode().toLowerCase();
         String correctProperty =  aminoAcidAnswer.getProperty().toLowerCase();
-        String correctImagePath =  aminoAcidAnswer.getImagePath().toLowerCase();
+        String correctImagePath =  aminoAcidAnswer.getImagePath();
 
         //logic to check if answers are correct; return true if correct or else false
-        Boolean isCorrectOneLetterCode = ( correctOneLetterCode == answerOneLetterCode );
+        Boolean isCorrectOneLetterCode = ( correctOneLetterCode.equals(answerOneLetterCode) );
         Boolean isCorrectThreeLetterCode = ( correctThreeLetterCode.equals(answerThreeLetterCode) );
         Boolean isCorrectProperty = ( correctProperty.equals(answerProperty) );
 
         return Map.of(
                 "id", id,
                 "name", name,
-                "oneLetterCode", isCorrectOneLetterCode,
-                "threeLetterCode", isCorrectThreeLetterCode,
+                "isOneLetterCode", isCorrectOneLetterCode,
+                "isThreeLetterCode", isCorrectThreeLetterCode,
                 "isCorrectProperty", isCorrectProperty,
                 "imagePath", correctImagePath
         );

@@ -24,7 +24,7 @@ public class AminoAcid {
 
     private String name;
 
-    private char oneLetterCode;
+    private String oneLetterCode;
 
     private String threeLetterCode;
 
@@ -39,7 +39,7 @@ public class AminoAcid {
     public AminoAcid(
                      Long id,
                      String name,
-                     char oneLetterCode,
+                     String oneLetterCode,
                      String threeLetterCode,
                      String property,
                      String imagePath) {
@@ -52,7 +52,7 @@ public class AminoAcid {
     }
 
     public AminoAcid(String name,
-                     char oneLetterCode,
+                     String oneLetterCode,
                      String threeLetterCode,
                      String property,
                      String imagePath) {
@@ -79,11 +79,11 @@ public class AminoAcid {
         this.name = name;
     }
 
-    public char getOneLetterCode() {
+    public String getOneLetterCode() {
         return oneLetterCode;
     }
 
-    public void setOneLetterCode(char oneLetterCode) {
+    public void setOneLetterCode(String oneLetterCode) {
         this.oneLetterCode = oneLetterCode;
     }
 
@@ -116,7 +116,7 @@ public class AminoAcid {
         return "AminoAcid{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", OneLetterCode=" + oneLetterCode +
+                ", OneLetterCode=" + oneLetterCode + '\'' +
                 ", ThreeLetterCode=" + threeLetterCode + '\'' +
                 ", property='" + property + '\'' +
                 ", imagePath='" + imagePath + '\'' +

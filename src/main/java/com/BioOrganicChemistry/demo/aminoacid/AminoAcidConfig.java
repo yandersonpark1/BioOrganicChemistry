@@ -19,7 +19,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Alanine = new AminoAcid(
                         "Alanine",
-                        'A',
+                        "A",
                         "Ala",
                         "Nonpolar",
                         "/images/amino-acids/alanine.png"
@@ -27,7 +27,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Leucine = new AminoAcid(
                         "Leucine",
-                        'L',
+                        "L",
                         "Leu",
                         "Nonpolar",
                         "/images/amino-acids/leucine.png"
@@ -35,7 +35,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Valine = new AminoAcid(
                         "Valine",
-                        'V',
+                        "V",
                         "Val",
                         "Nonpolar",
                         "/images/amino-acids/valine.png"
@@ -43,7 +43,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Isoleucine = new AminoAcid(
                         "Isoleucine",
-                        'I',
+                        "I",
                         "Ile",
                         "Nonpolar",
                         "/images/amino-acids/isoleucine.png"
@@ -51,7 +51,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Methionine = new AminoAcid(
                         "Methionine",
-                        'M',
+                        "M",
                         "Met",
                         "Nonpolar",
                         "/images/amino-acids/methionine.png"
@@ -59,7 +59,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Phenylalanine = new AminoAcid(
                         "Phenylalanine",
-                        'F',
+                        "F",
                         "Phe",
                         "Nonpolar",
                         "/images/amino-acids/phenylalanine.png"
@@ -67,7 +67,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Tyrosine = new AminoAcid(
                         "Tyrosine",
-                        'Y',
+                        "Y",
                         "Tyr",
                         "Nonpolar",
                         "/images/amino-acids/tyrosine.png"
@@ -75,7 +75,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Tryptophan = new AminoAcid(
                         "Tryptophan",
-                        'W',
+                        "W",
                         "Trp",
                         "Nonpolar",
                         "/images/amino-acids/tryptophan.png"
@@ -83,7 +83,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Serine = new AminoAcid(
                         "Serine",
-                        'S',
+                        "S",
                         "Ser",
                         "Polar uncharged",
                         "/images/amino-acids/serine.png"
@@ -91,7 +91,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Threonine = new AminoAcid(
                         "Threonine",
-                        'T',
+                        "T",
                         "Thr",
                         "Polar uncharged",
                         "/images/amino-acids/threonine.png"
@@ -99,7 +99,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Asparagine = new AminoAcid(
                         "Asparagine",
-                        'N',
+                        "N",
                         "Asn",
                         "Polar uncharged",
                         "/images/amino-acids/asparagine.png"
@@ -107,7 +107,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Glutamine = new AminoAcid(
                         "Glutamine",
-                        'Q',
+                        "Q",
                         "Gln",
                         "Polar uncharged",
                         "/images/amino-acids/glutamine.png"
@@ -115,7 +115,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Arginine = new AminoAcid(
                         "Arginine",
-                        'R',
+                        "R",
                         "Arg",
                         "Polar Positive charged",
                         "/images/amino-acids/arginine.png"
@@ -123,7 +123,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Histidine = new AminoAcid(
                         "Histidine",
-                        'H',
+                        "H",
                         "His",
                         "Polar Positive charged",
                         "/images/amino-acids/histidine.png"
@@ -131,7 +131,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Lysine = new AminoAcid(
                         "Lysine",
-                        'K',
+                        "K",
                         "Lys",
                         "Polar Positive charged",
                         "/images/amino-acids/lysine.png"
@@ -139,7 +139,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Aspartate = new AminoAcid(
                         "Aspartate",
-                        'D',
+                        "D",
                         "Asp",
                         "Polar Negative charged",
                         "/images/amino-acids/aspartate.png"
@@ -147,7 +147,7 @@ public class AminoAcidConfig {
 
                 AminoAcid Glutamate = new AminoAcid(
                         "Glutamate",
-                        'E',
+                        "E",
                         "Glu",
                         "Polar Negative charged",
                         "/images/amino-acids/glutamate.png"

@@ -1,13 +1,16 @@
 package com.BioOrganicChemistry.demo.dto;
 
-//dto for  Drawing AminoAcid Game
+// DTO for Drawing AminoAcid Game
+// DTO matches JSON Key to variable name
 public class DrawAnswerRequest {
 
     private Long id;
     private String name;
-    private char oneLetterCode;
+    private String oneLetterCode;
     private String threeLetterCode;
     private String property;
+
+    public DrawAnswerRequest() {}
 
     public Long getId() {
         return id;
@@ -25,11 +28,11 @@ public class DrawAnswerRequest {
         this.name = name;
     }
 
-    public char getOneLetterCode() {
+    public String getOneLetterCode() {
         return oneLetterCode;
     }
 
-    public void setOneLetterCode(char oneLetterCode) {
+    public void setOneLetterCode(String oneLetterCode) {
         this.oneLetterCode = oneLetterCode;
     }
 
