@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-function Whiteboard() {
+function Whiteboard({ clearTrigger }: { clearTrigger?: number }) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const contextRef = useRef<CanvasRenderingContext2D | null>(null);
     const [isDrawing, setIsDrawing] = useState(false);
@@ -65,6 +65,15 @@ function Whiteboard() {
         ctx.lineTo(x, y);
         ctx.stroke();
     };
+
+    // Clear when clearTrigger changes
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        const ctx = contextRef.current;
+        if (!canvas || !ctx) return;
+        const dpr = window.devicePixelRatio || 1;
+        ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+    }, [clearTrigger]);
 
     return (
         <div style={{ position: 'relative', outline: '2px solid #d1d5db', borderRadius: 8, overflow: 'hidden', width: '100%', height: 420 }}>

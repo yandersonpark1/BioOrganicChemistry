@@ -1,22 +1,18 @@
-import { useState } from "react";
+type Props = {
+    value: string;
+}
 
-function Name() {
-     
-    const [answer, setAnswer] = useState("");
-    
+function Name({ value }: Props) {
     return  (
-    
         <div className="mb-3">
             <label className="form-label">Name</label>
             <input 
-                type="text" 
                 className="form-control" 
-                value={answer} 
-                placeholder="Alanine" 
-                onChange={(e) => setAnswer(e.target.value)}
+                value={value} 
+                placeholder="Click Button To Get Name" 
+                readOnly = {true}
             />
         </div>
-
     ); 
 }
 

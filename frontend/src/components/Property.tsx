@@ -1,22 +1,20 @@
-import { useState } from "react";
+type Props = {
+    value: string;
+    onChange: (v: string) => void;
+}
 
-function Property() {
-     
-    const [answer, setAnswer] = useState("");
-    
+function Property({ value, onChange }: Props) {
     return  (
-    
         <div className="mb-3">
             <label className="form-label">Property</label>
             <input 
                 type="text" 
                 className="form-control" 
-                value={answer} 
-                placeholder="Polar" 
-                onChange={(e) => setAnswer(e.target.value)}
+                value={value} 
+                placeholder="Type: Ex {Polar}" 
+                onChange={(e) => onChange(e.target.value)}
             />
         </div>
-
     ); 
 }
 
