@@ -153,12 +153,38 @@ public class AminoAcidConfig {
                         "/images/amino-acids/glutamate.png"
                 );
 
+                AminoAcid Cysteine = new AminoAcid(
+                        "Cysteine",
+                        "C",
+                        "Cys",
+                        "Polar uncharged",
+                        "/images/amino-acids/cysteine.png"
+                );
+
+                AminoAcid Proline = new AminoAcid(
+                        "Proline",
+                        "P",
+                        "Pro",
+                        "Nonpolar",
+                        "/images/amino-acids/proline.png"
+                );
+
+                AminoAcid Glycine = new AminoAcid(
+                        "Glycine",
+                        "G",
+                        "Gly",
+                        "Nonpolar",
+                        "/images/amino-acids/glycine.png"
+                );
+
+                
+
                 repository.saveAll(
                         List.of(Alanine, Leucine, Valine, Isoleucine, Methionine,
                                 Phenylalanine, Tyrosine, Tryptophan,
                                 Serine, Threonine, Asparagine,
                                 Glutamine, Arginine, Histidine, Lysine,
-                                Aspartate, Glutamate)
+                                Aspartate, Glutamate, Cysteine, Proline, Glycine)
                 );
             }
 

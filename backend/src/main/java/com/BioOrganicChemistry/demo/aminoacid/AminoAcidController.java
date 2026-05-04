@@ -10,6 +10,7 @@ import java.util.Map;
 
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping(path = "api/amino-acids")
 public class AminoAcidController {
 
@@ -40,18 +41,18 @@ public class AminoAcidController {
         String name = answers.getName();
 
         // User inputs and would need to be checked
-        String answerOneLetterCode = answers.getOneLetterCode().toLowerCase();
-        String answerThreeLetterCode = answers.getThreeLetterCode().toLowerCase();
-        String answerProperty =  answers.getProperty().toLowerCase();
+        String answerOneLetterCode = answers.getOneLetterCode().toLowerCase().trim(); 
+        String answerThreeLetterCode = answers.getThreeLetterCode().toLowerCase().trim(); 
+        String answerProperty =  answers.getProperty().toLowerCase().trim(); 
 
 
         //Amino Acid from database
         AminoAcid aminoAcidAnswer = aminoAcidService.getAminoAcid(id);
 
         // correct Amino Acid Attributes
-        String correctOneLetterCode = aminoAcidAnswer.getOneLetterCode().toLowerCase();
-        String correctThreeLetterCode = aminoAcidAnswer.getThreeLetterCode().toLowerCase();
-        String correctProperty =  aminoAcidAnswer.getProperty().toLowerCase();
+        String correctOneLetterCode = aminoAcidAnswer.getOneLetterCode().toLowerCase().trim();
+        String correctThreeLetterCode = aminoAcidAnswer.getThreeLetterCode().toLowerCase().trim();
+        String correctProperty =  aminoAcidAnswer.getProperty().toLowerCase().trim();
         String correctImagePath =  aminoAcidAnswer.getImagePath();
 
         //logic to check if answers are correct; return true if correct or else false
@@ -65,7 +66,10 @@ public class AminoAcidController {
                 "isOneLetterCode", isCorrectOneLetterCode,
                 "isThreeLetterCode", isCorrectThreeLetterCode,
                 "isCorrectProperty", isCorrectProperty,
-                "imagePath", correctImagePath
+                "imagePath", correctImagePath, 
+                "oneLetterCode", correctOneLetterCode,
+                "threeLetterCode", correctThreeLetterCode,
+                "property", correctProperty
         );
     }
 
