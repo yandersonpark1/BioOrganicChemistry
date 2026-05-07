@@ -1,3 +1,5 @@
+import Header from "./components/Header";
+
 import Name from "./components/Name";
 import Property from "./components/Property"; 
 import OneLetterCode from "./components/OneLetterCode";
@@ -76,38 +78,39 @@ function App() {
 
   return (
     <form className="row g-3">
-      
-      <div className="col-md-6">
+        <header>
+          <Header /> 
+        </header>  
+
+      <div className="col-md-6 ps-md-3">
         <Name value={name} /> 
       </div>
       
-      <div className="col-md-6">
+      <div className="col-md-6 pe-md-3">
         <Property value={property} onChange={setProperty} />
       </div>
 
-      <div className="col-md-6">
+      <div className="col-md-6 ps-md-3">
         <OneLetterCode value={oneLetter} onChange={setOneLetter} /> 
       </div>
       
-      <div className="col-md-6">
+      <div className="col-md-6 pe-md-3">
         <ThreeLetterCode value={threeLetter} onChange={setThreeLetter} />
       </div>
 
-      <div className="col-12">
-        <button type="button" className="btn btn-secondary" onClick={fetchRandom}>Give Random Amino Acid</button>
-      </div>
-
-      <div className="col-md-12">
-        < Whiteboard clearTrigger={whiteboardClear} />
-      </div>
-
-      {/* Submit button to check answer and display result from backend */}
-      <div className="col-auto">
-        <button type="submit" className="btn btn-primary" onClick={(e) => 
+      <div className="col-md-12" style={{ margin: "10px 2px 10px 10px" }}>
+        <button style = {{backgroundColor: 'blue'}} type="button" className="btn btn-secondary" onClick={fetchRandom}>Random Amino Acid</button>
+        <button style = {{ margin: "10px 10px 10px 10px", backgroundColor: 'green'}} type="submit" className="btn btn-secondary" onClick={(e) => 
           {e.preventDefault(); submitAnswer();}}>
             Check Answer
         </button>
       </div>
+
+      <div className="col-md-12 ps-md-3 pe-md-3 mb-3">
+        <label className="form-label">Draw the structure</label>
+        < Whiteboard clearTrigger={whiteboardClear} />
+      </div>
+
 
       {result && (
         <div className="col-12 mt-3">
@@ -116,7 +119,7 @@ function App() {
 
             <div>One-letter is {result.isOneLetterCode ? "correct" : "not correct. The correct answer is " + result.oneLetterCode.toUpperCase()}</div>
             <div>Three-letter is {result.isThreeLetterCode ? "correct" : "not correct. The correct answer is " + result.threeLetterCode.toUpperCase()}</div>
-            <div>Property is {result.isCorrectProperty ? "correct" : "not correct. The correct answer is " + result.property.toUpperCase()}</div>
+            <div>Property is {result.isCorrectProperty ? "correct" : "not correct. The correct answer is " + result.property}</div>
 
             {result.imagePath && (
               <div className="mt-2">
