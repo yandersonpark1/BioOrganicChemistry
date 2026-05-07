@@ -76,11 +76,10 @@ function Whiteboard({ clearTrigger }: { clearTrigger?: number }) {
     }, [clearTrigger]);
 
     return (
-        <div style={{ position: 'relative', outline: '2px solid #d1d5db', borderRadius: 8, overflow: 'hidden', width: '100%', height: 420 }}>
-            <div style={{ position: 'absolute', top: 8, left: 8, right: 8, display: 'flex', gap: 8, alignItems: 'center', zIndex: 10 }}>
-                <div style={{ background: 'rgba(255,255,255,0.9)', padding: '6px 10px', borderRadius: 6, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-                    <strong>Draw structure</strong>
-                </div>
+        
+        <div className="mb-3" style={{ display: 'flex', outline: '2px solid #d1d5db', borderRadius: 8, overflow: 'hidden', width: '100%', height: 420 }}>
+        
+            <div>  
                 <button
                     type="button"
                     onClick={() => {
@@ -90,12 +89,13 @@ function Whiteboard({ clearTrigger }: { clearTrigger?: number }) {
                         const dpr = window.devicePixelRatio || 1;
                         ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
                     }}
-                    style={{ padding: '6px 10px', borderRadius: 6, border: '1px solid #cbd5e1', background: 'white' }}
+                    style={{ margin: "10px 10px 10px 10px", padding: '6px 20px', borderRadius: 6, border: '1px solid #cbd5e1', background: 'white' }}
+                    
                 >
                     Clear
                 </button>
             </div>
-
+            
             <canvas
                 onMouseDown={startDrawing}
                 onMouseUp={endDrawing}
